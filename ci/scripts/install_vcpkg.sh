@@ -44,6 +44,9 @@ git checkout "${vcpkg_version}"
 if [[ "$OSTYPE" == "msys" ]]; then
   ./bootstrap-vcpkg.bat -disableMetrics
 else
+  if [[ "$(uname -m)" == "riscv64" ]]; then
+    export VCPKG_FORCE_SYSTEM_BINARIES=1
+  fi
   ./bootstrap-vcpkg.sh -disableMetrics
 fi
 
